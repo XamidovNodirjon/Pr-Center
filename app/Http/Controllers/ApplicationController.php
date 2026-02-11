@@ -29,7 +29,7 @@ class ApplicationController extends Controller
             if ($admins->count() > 0) {
                 \Filament\Notifications\Notification::make()
                     ->title('Новая заявка на вакансию')
-                    ->body("Вакансия: {$application->vacancy->title['ru']}\nКандидат: {$application->full_name}")
+                    ->body("Вакансия: {$application->vacancy->getTranslation('title', 'ru')}\nКандидат: {$application->full_name}")
                     ->success()
                     ->actions([
                         \Filament\Notifications\Actions\Action::make('view')

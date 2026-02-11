@@ -15,8 +15,6 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class TeamMemberResource extends Resource
 {
-    use \Filament\Resources\Concerns\Translatable;
-
     protected static ?string $model = TeamMember::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-users';
@@ -60,25 +58,33 @@ class TeamMemberResource extends Resource
 
                 \Filament\Forms\Components\Group::make()
                     ->schema([
-                        \Filament\Forms\Components\Section::make('Position & Details')
-                            ->schema([
-                                \Filament\Forms\Components\TextInput::make('position')
-                                    ->required()
-                                    ->label('Position'),
-                                \Filament\Forms\Components\TextInput::make('department')
-                                    ->label('Department'),
-                                \Filament\Forms\Components\TextInput::make('address')
-                                    ->label('Address'),
-                                \Filament\Forms\Components\TextInput::make('reception_days')
-                                    ->label('Reception Days'),
-                            ])->columns(2),
-
-                        \Filament\Forms\Components\Section::make('Biography')
-                            ->schema([
-                                \Filament\Forms\Components\RichEditor::make('biography')
-                                    ->label('Biography (Description)')
-                                    ->columnSpanFull(),
-                            ]),
+                        \Filament\Forms\Components\Tabs::make('Details')
+                            ->tabs([
+                                \Filament\Forms\Components\Tabs\Tab::make('Uzbek')
+                                    ->schema([
+                                        \Filament\Forms\Components\TextInput::make('position.uz')->label('Position (UZ)')->required(),
+                                        \Filament\Forms\Components\TextInput::make('department.uz')->label('Department (UZ)'),
+                                        \Filament\Forms\Components\TextInput::make('address.uz')->label('Address (UZ)'),
+                                        \Filament\Forms\Components\TextInput::make('reception_days.uz')->label('Reception Days (UZ)'),
+                                        \Filament\Forms\Components\RichEditor::make('biography.uz')->label('Biography (UZ)'),
+                                    ]),
+                                \Filament\Forms\Components\Tabs\Tab::make('Russian')
+                                    ->schema([
+                                        \Filament\Forms\Components\TextInput::make('position.ru')->label('Position (RU)')->required(),
+                                        \Filament\Forms\Components\TextInput::make('department.ru')->label('Department (RU)'),
+                                        \Filament\Forms\Components\TextInput::make('address.ru')->label('Address (RU)'),
+                                        \Filament\Forms\Components\TextInput::make('reception_days.ru')->label('Reception Days (RU)'),
+                                        \Filament\Forms\Components\RichEditor::make('biography.ru')->label('Biography (RU)'),
+                                    ]),
+                                \Filament\Forms\Components\Tabs\Tab::make('English')
+                                    ->schema([
+                                        \Filament\Forms\Components\TextInput::make('position.en')->label('Position (EN)')->required(),
+                                        \Filament\Forms\Components\TextInput::make('department.en')->label('Department (EN)'),
+                                        \Filament\Forms\Components\TextInput::make('address.en')->label('Address (EN)'),
+                                        \Filament\Forms\Components\TextInput::make('reception_days.en')->label('Reception Days (EN)'),
+                                        \Filament\Forms\Components\RichEditor::make('biography.en')->label('Biography (EN)'),
+                                    ]),
+                            ])->columnSpanFull(),
                     ])->columnSpan(2),
             ])->columns(3);
     }
@@ -92,10 +98,10 @@ class TeamMemberResource extends Resource
                 \Filament\Tables\Columns\TextColumn::make('full_name')
                     ->searchable()
                     ->sortable(),
-                \Filament\Tables\Columns\TextColumn::make('position')
+                \Filament\Tables\Columns\TextColumn::make('position.uz')
                     ->label('Position')
                     ->searchable(),
-                \Filament\Tables\Columns\TextColumn::make('department')
+                \Filament\Tables\Columns\TextColumn::make('department.uz')
                     ->label('Department')
                     ->searchable(),
                 \Filament\Tables\Columns\TextColumn::make('phone')

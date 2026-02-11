@@ -45,10 +45,24 @@ class SliderResource extends Resource
                     ->required(fn(Forms\Get $get) => $get('type') === 'video')
                     ->columnSpanFull()
                     ->downloadable(),
-                Forms\Components\TextInput::make('title')
-                    ->maxLength(255),
-                Forms\Components\Textarea::make('description')
-                    ->columnSpanFull(),
+                Forms\Components\Tabs::make('Title')
+                    ->tabs([
+                        Forms\Components\Tabs\Tab::make('Uzbek')
+                            ->schema([Forms\Components\TextInput::make('title.uz')->label('Title (UZ)')->maxLength(255)]),
+                        Forms\Components\Tabs\Tab::make('Russian')
+                            ->schema([Forms\Components\TextInput::make('title.ru')->label('Title (RU)')->maxLength(255)]),
+                        Forms\Components\Tabs\Tab::make('English')
+                            ->schema([Forms\Components\TextInput::make('title.en')->label('Title (EN)')->maxLength(255)]),
+                    ])->columnSpanFull(),
+                Forms\Components\Tabs::make('Description')
+                    ->tabs([
+                        Forms\Components\Tabs\Tab::make('Uzbek')
+                            ->schema([Forms\Components\Textarea::make('description.uz')->label('Description (UZ)')->rows(3)]),
+                        Forms\Components\Tabs\Tab::make('Russian')
+                            ->schema([Forms\Components\Textarea::make('description.ru')->label('Description (RU)')->rows(3)]),
+                        Forms\Components\Tabs\Tab::make('English')
+                            ->schema([Forms\Components\Textarea::make('description.en')->label('Description (EN)')->rows(3)]),
+                    ])->columnSpanFull(),
                 Forms\Components\TextInput::make('sort_order')
                     ->numeric()
                     ->default(0),
@@ -63,7 +77,8 @@ class SliderResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('image'),
-                Tables\Columns\TextColumn::make('title')
+                Tables\Columns\TextColumn::make('title.uz')
+                    ->label('Title')
                     ->searchable(),
                 Tables\Columns\ToggleColumn::make('is_active'),
                 Tables\Columns\TextColumn::make('sort_order')

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $news->title ?? __('news.title'))
+@section('title', $news->getTranslation('title', app()->getLocale()) ?? __('news.title'))
 
 @push('styles')
     <style>
@@ -59,7 +59,8 @@
                 <!-- Image at the top -->
                 @if($news->image)
                     <div class="w-full aspect-video relative">
-                        <img src="{{ asset('storage/' . $news->image) }}" alt="{{ $news->title ?? '' }}"
+                        <img src="{{ asset('storage/' . $news->image) }}"
+                            alt="{{ $news->getTranslation('title', app()->getLocale()) ?? '' }}"
                             class="w-full h-full object-cover">
                     </div>
                 @endif
@@ -89,12 +90,12 @@
 
                     <!-- Title -->
                     <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-8">
-                        {{ $news->title ?? '' }}
+                        {{ $news->getTranslation('title', app()->getLocale()) ?? '' }}
                     </h1>
 
                     <!-- Content -->
                     <div class="prose max-w-none text-gray-700">
-                        {!! $news->content ?? '' !!}
+                        {!! $news->getTranslation('content', app()->getLocale()) ?? '' !!}
                     </div>
                 </div>
             </div>

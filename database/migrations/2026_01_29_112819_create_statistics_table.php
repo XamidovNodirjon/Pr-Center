@@ -10,14 +10,16 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('statistics', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');
-            $table->text('description')->nullable();
-            $table->string('value');
-            $table->string('icon')->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('statistics')) {
+            Schema::create('statistics', function (Blueprint $table) {
+                $table->id();
+                $table->json('title');
+                $table->json('description')->nullable();
+                $table->string('value');
+                $table->string('icon')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**

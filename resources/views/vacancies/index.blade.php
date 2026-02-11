@@ -26,7 +26,7 @@
                                 </div>
                                 <h3
                                     class="text-xl font-bold text-gray-800 group-hover:text-red-600 transition-colors uppercase tracking-wide">
-                                    {{ $vacancy->title ?? '' }}
+                                    {{ $vacancy->getTranslation('title', app()->getLocale()) ?? '' }}
                                 </h3>
                             </div>
                             <div class="text-gray-400 group-hover:translate-x-2 transition-transform duration-300">

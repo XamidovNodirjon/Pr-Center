@@ -24,36 +24,46 @@ class NewsResource extends Resource
         return $form
             ->schema([
                 Forms\Components\FileUpload::make('image')
+                    ->label('Изображение')
                     ->image()
                     ->directory('news')
                     ->columnSpanFull(),
 
                 Forms\Components\Tabs::make('Title')
+                    ->label('Заголовок')
                     ->tabs([
                         Forms\Components\Tabs\Tab::make('Uzbek')
-                            ->schema([Forms\Components\TextInput::make('title.uz')->label('Title (UZ)')->required()]),
+                            ->label('Узбекский')
+                            ->schema([Forms\Components\TextInput::make('title.uz')->label('Заголовок (UZ)')->required()]),
                         Forms\Components\Tabs\Tab::make('Russian')
-                            ->schema([Forms\Components\TextInput::make('title.ru')->label('Title (RU)')->required()]),
+                            ->label('Русский')
+                            ->schema([Forms\Components\TextInput::make('title.ru')->label('Заголовок (RU)')->required()]),
                         Forms\Components\Tabs\Tab::make('English')
-                            ->schema([Forms\Components\TextInput::make('title.en')->label('Title (EN)')->required()]),
+                            ->label('Английский')
+                            ->schema([Forms\Components\TextInput::make('title.en')->label('Заголовок (EN)')->required()]),
                     ])->columnSpanFull(),
 
                 Forms\Components\Toggle::make('is_main')
-                    ->label('Main News (Slider)')
+                    ->label('Главная новость (Слайдер)')
                     ->onColor('success')
                     ->offColor('danger')
                     ->inline(false),
                 Forms\Components\DateTimePicker::make('published_at')
+                    ->label('Дата публикации')
                     ->default(now()),
 
                 Forms\Components\Tabs::make('Content')
+                    ->label('Содержание')
                     ->tabs([
                         Forms\Components\Tabs\Tab::make('Uzbek')
-                            ->schema([Forms\Components\RichEditor::make('content.uz')->label('Content (UZ)')->required()]),
+                            ->label('Узбекский')
+                            ->schema([Forms\Components\RichEditor::make('content.uz')->label('Содержание (UZ)')->required()]),
                         Forms\Components\Tabs\Tab::make('Russian')
-                            ->schema([Forms\Components\RichEditor::make('content.ru')->label('Content (RU)')->required()]),
+                            ->label('Русский')
+                            ->schema([Forms\Components\RichEditor::make('content.ru')->label('Содержание (RU)')->required()]),
                         Forms\Components\Tabs\Tab::make('English')
-                            ->schema([Forms\Components\RichEditor::make('content.en')->label('Content (EN)')->required()]),
+                            ->label('Английский')
+                            ->schema([Forms\Components\RichEditor::make('content.en')->label('Содержание (EN)')->required()]),
                     ])->columnSpanFull(),
             ]);
     }
@@ -62,21 +72,24 @@ class NewsResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\ImageColumn::make('image')
+                    ->label('Изображение'),
                 Tables\Columns\TextColumn::make('title.uz') // Displaying Uzbek title by default in admin listing
-                    ->label('Title')
+                    ->label('Заголовок')
                     ->searchable()
                     ->limit(50),
                 Tables\Columns\TextColumn::make('published_at')
+                    ->label('Дата публикации')
                     ->dateTime()
                     ->sortable(),
                 Tables\Columns\IconColumn::make('is_main')
-                    ->label('Main News')
+                    ->label('Главная новость')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->label('Дата создания'),
             ])
             ->filters([
                 //

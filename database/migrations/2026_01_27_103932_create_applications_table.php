@@ -10,16 +10,18 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('applications', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('vacancy_id')->constrained()->cascadeOnDelete();
-            $table->string('full_name');
-            $table->string('phone');
-            $table->string('email')->nullable();
-            $table->string('resume');
-            $table->text('message')->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('applications')) {
+            Schema::create('applications', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('vacancy_id')->constrained()->cascadeOnDelete();
+                $table->string('full_name');
+                $table->string('phone');
+                $table->string('email')->nullable();
+                $table->string('resume');
+                $table->text('message')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**

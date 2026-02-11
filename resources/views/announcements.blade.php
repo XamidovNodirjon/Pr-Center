@@ -43,10 +43,10 @@
                         </div>
                         <h3
                             class="text-xl font-bold text-gray-900 mb-3 leading-tight group-hover:text-red-600 transition-colors duration-300">
-                            {{ $item->title ?? '' }}
+                            {{ $item->getTranslation('title', app()->getLocale()) ?? '' }}
                         </h3>
                         <p class="text-gray-600 line-clamp-3 text-sm leading-relaxed">
-                            {!! strip_tags($item->content ?? '') !!}
+                            {!! strip_tags($item->getTranslation('content', app()->getLocale()) ?? '') !!}
                         </p>
                     </a>
                 @endforeach

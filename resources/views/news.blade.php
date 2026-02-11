@@ -57,7 +57,7 @@
                                                 {{ __('news.main_news') ?? 'Main News' }}
                                             </div>
                                             <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-                                                {{ $item->title ?? '' }}
+                                                {{ $item->getTranslation('title', app()->getLocale()) ?? '' }}
                                             </h2>
                                             <div class="text-gray-300 text-sm md:text-base font-medium flex items-center gap-4">
                                                 <span>{{ $item->published_at ? $item->published_at->format('d.m.Y') : $item->created_at->format('d.m.Y') }}</span>
@@ -109,10 +109,10 @@
                         <div class="p-6 flex flex-col flex-grow">
                             <h3
                                 class="text-xl font-bold text-gray-900 mb-3 leading-snug group-hover:text-red-600 transition-colors">
-                                {{ $item->title ?? '' }}
+                                {{ $item->getTranslation('title', app()->getLocale()) ?? '' }}
                             </h3>
                             <p class="text-gray-600 text-sm line-clamp-3 mb-4 leading-relaxed flex-grow">
-                                {!! strip_tags($item->content ?? '') !!}
+                                {!! strip_tags($item->getTranslation('content', app()->getLocale()) ?? '') !!}
                             </p>
 
                             <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">

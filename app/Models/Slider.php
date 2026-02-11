@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Slider extends Model
 {
+    use \Spatie\Translatable\HasTranslations;
+
+    public $translatable = ['title', 'description'];
+
     protected $fillable = [
         'title',
         'description',
@@ -14,5 +18,11 @@ class Slider extends Model
         'video',
         'sort_order',
         'is_active',
+    ];
+
+    protected $casts = [
+        'title' => 'array',
+        'description' => 'array',
+        'is_active' => 'boolean',
     ];
 }

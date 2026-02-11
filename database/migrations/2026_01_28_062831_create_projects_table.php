@@ -10,16 +10,18 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('projects', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('category_id')->constrained()->cascadeOnDelete();
-            $table->json('title');
-            $table->json('description')->nullable();
-            $table->string('image');
-            $table->string('client')->nullable();
-            $table->date('completion_date')->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('projects')) {
+            Schema::create('projects', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+                $table->json('title');
+                $table->json('description')->nullable();
+                $table->string('image');
+                $table->string('client')->nullable();
+                $table->date('completion_date')->nullable();
+                $table->timestamps();
+            });
+        }
     }
 
     /**

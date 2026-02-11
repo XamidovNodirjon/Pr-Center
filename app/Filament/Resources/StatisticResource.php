@@ -28,10 +28,15 @@ class StatisticResource extends Resource
             ->schema([
                 Forms\Components\Section::make()
                     ->schema([
-                        Forms\Components\TextInput::make('title')
-                            ->label('Sarlavha')
-                            ->required()
-                            ->maxLength(255),
+                        Forms\Components\Tabs::make('Title')
+                            ->tabs([
+                                Forms\Components\Tabs\Tab::make('Uzbek')
+                                    ->schema([Forms\Components\TextInput::make('title.uz')->label('Sarlavha (UZ)')->required()]),
+                                Forms\Components\Tabs\Tab::make('Russian')
+                                    ->schema([Forms\Components\TextInput::make('title.ru')->label('Title (RU)')->required()]),
+                                Forms\Components\Tabs\Tab::make('English')
+                                    ->schema([Forms\Components\TextInput::make('title.en')->label('Title (EN)')->required()]),
+                            ])->columnSpanFull(),
                         Forms\Components\TextInput::make('value')
                             ->label('Qiymat (Raqam)')
                             ->required()
@@ -50,11 +55,15 @@ class StatisticResource extends Resource
                             ])
                             ->searchable()
                             ->required(),
-                        Forms\Components\Textarea::make('description')
-                            ->label('Tavsif')
-                            ->rows(3)
-                            ->maxLength(65535)
-                            ->columnSpanFull(),
+                        Forms\Components\Tabs::make('Description')
+                            ->tabs([
+                                Forms\Components\Tabs\Tab::make('Uzbek')
+                                    ->schema([Forms\Components\Textarea::make('description.uz')->label('Tavsif (UZ)')->rows(3)]),
+                                Forms\Components\Tabs\Tab::make('Russian')
+                                    ->schema([Forms\Components\Textarea::make('description.ru')->label('Description (RU)')->rows(3)]),
+                                Forms\Components\Tabs\Tab::make('English')
+                                    ->schema([Forms\Components\Textarea::make('description.en')->label('Description (EN)')->rows(3)]),
+                            ])->columnSpanFull(),
                     ])->columns(2),
             ]);
     }
@@ -63,7 +72,7 @@ class StatisticResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('title')
+                Tables\Columns\TextColumn::make('title.uz')
                     ->label('Sarlavha')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('value')

@@ -9,11 +9,20 @@ class Statistic extends Model
 {
     use HasFactory;
 
+    use \Spatie\Translatable\HasTranslations;
+
+    public $translatable = ['title', 'description'];
+
     protected $fillable = [
         'title',
         'description',
         'value',
         'icon',
+    ];
+
+    protected $casts = [
+        'title' => 'array',
+        'description' => 'array',
     ];
 
     // protected $casts = [];

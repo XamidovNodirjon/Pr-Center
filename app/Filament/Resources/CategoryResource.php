@@ -15,8 +15,6 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CategoryResource extends Resource
 {
-    use \Filament\Resources\Concerns\Translatable;
-
     protected static ?string $model = Category::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-tag';
@@ -25,10 +23,29 @@ class CategoryResource extends Resource
     {
         return $form
             ->schema([
-                \Filament\Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(fn(string $operation, $state, \Filament\Forms\Set $set) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state)) : null),
+                Forms\Components\Tabs::make('Category Details')
+                    ->tabs([
+                        Forms\Components\Tabs\Tab::make('Uzbek')
+                            ->schema([
+                                Forms\Components\TextInput::make('name.uz')
+                                    ->label('Name (UZ)')
+                                    ->required()
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated(fn(string $operation, $state, \Filament\Forms\Set $set) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state)) : null),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('Russian')
+                            ->schema([
+                                Forms\Components\TextInput::make('name.ru')
+                                    ->label('Name (RU)')
+                                    ->required(),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('English')
+                            ->schema([
+                                Forms\Components\TextInput::make('name.en')
+                                    ->label('Name (EN)')
+                                    ->required(),
+                            ]),
+                    ])->columnSpanFull(),
                 \Filament\Forms\Components\TextInput::make('slug')
                     ->required()
                     ->unique(ignoreRecord: true),
@@ -43,7 +60,7 @@ class CategoryResource extends Resource
     {
         return $table
             ->columns([
-                \Filament\Tables\Columns\TextColumn::make('name')
+                \Filament\Tables\Columns\TextColumn::make('name.uz')
                     ->label('Name')
                     ->searchable()
                     ->sortable(),

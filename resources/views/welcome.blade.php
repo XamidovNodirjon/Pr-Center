@@ -26,14 +26,14 @@
                     @endif
                     <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
                         <div class="text-center text-white px-4 max-w-4xl">
-                            @if($slider->title)
+                            @if($slider->getTranslation('title', app()->getLocale()))
                                 <h2 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight animate-fade-in-up">
-                                    {{ $slider->title }}
+                                    {{ $slider->getTranslation('title', app()->getLocale()) }}
                                 </h2>
                             @endif
-                            @if($slider->description)
+                            @if($slider->getTranslation('description', app()->getLocale()))
                                 <p class="text-lg md:text-2xl font-light opacity-90 animate-fade-in-up delay-100">
-                                    {{ $slider->description }}
+                                    {{ $slider->getTranslation('description', app()->getLocale()) }}
                                 </p>
                             @endif
                         </div>
@@ -110,8 +110,9 @@
                         <div class="text-4xl font-bold text-gray-800 mb-2 flex justify-center items-center">
                             <span class="count-up" data-target="{{ $stat->value }}">0</span><span>+</span>
                         </div>
-                        <h3 class="text-lg font-bold text-gray-800 mb-2">{{ $stat->title }}</h3>
-                        <p class="text-gray-500 text-sm">{{ $stat->description }}</p>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">
+                            {{ $stat->getTranslation('title', app()->getLocale()) }}</h3>
+                        <p class="text-gray-500 text-sm">{{ $stat->getTranslation('description', app()->getLocale()) }}</p>
                     </div>
                 @endforeach
             </div>
@@ -139,10 +140,10 @@
                         </div>
                         <h3
                             class="text-xl font-bold text-gray-900 mb-3 leading-tight group-hover:text-red-600 transition-colors duration-300">
-                            {{ $item->title ?? '' }}
+                            {{ $item->getTranslation('title', app()->getLocale()) ?? '' }}
                         </h3>
                         <p class="text-gray-600 line-clamp-3 text-sm leading-relaxed">
-                            {!! strip_tags($item->content ?? '') !!}
+                            {!! strip_tags($item->getTranslation('content', app()->getLocale()) ?? '') !!}
                         </p>
                     </a>
                 @endforeach
@@ -199,10 +200,10 @@
                         </div>
                         <h3
                             class="text-xl font-bold text-gray-900 mb-3 leading-tight group-hover:text-red-600 transition-colors duration-300">
-                            {{ $item->title ?? '' }}
+                            {{ $item->getTranslation('title', app()->getLocale()) ?? '' }}
                         </h3>
                         <p class="text-gray-600 line-clamp-3 text-sm leading-relaxed">
-                            {!! strip_tags($item->content ?? '') !!}
+                            {!! strip_tags($item->getTranslation('content', app()->getLocale()) ?? '') !!}
                         </p>
                     </a>
                 @endforeach
@@ -233,7 +234,7 @@
                         <div
                             class="absolute bottom-0 left-0 w-full p-8 translate-y-2 group-hover:translate-y-0 transition duration-500">
                             <h3 class="text-white text-2xl font-bold uppercase mb-2">
-                                {{ $category->name ?? '' }}
+                                {{ $category->getTranslation('name', app()->getLocale()) ?? '' }}
                             </h3>
                             <div class="w-12 h-1 bg-red-600 mb-4 group-hover:w-20 transition-all duration-300"></div>
                             <span

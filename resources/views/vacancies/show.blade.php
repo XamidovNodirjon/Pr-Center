@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $vacancy->title ?? __('vacancies.title'))
+@section('title', $vacancy->getTranslation('title', app()->getLocale()) ?? __('vacancies.title'))
 
 @push('styles')
     <style>
@@ -48,13 +48,13 @@
                     {{ __('vacancies.back_to_list') }}
                 </a>
                 <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight uppercase tracking-tight">
-                    {{ $vacancy->title ?? '' }}
+                    {{ $vacancy->getTranslation('title', app()->getLocale()) ?? '' }}
                 </h1>
             </div>
 
             <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-gray-100">
                 <div class="prose max-w-none">
-                    {!! $vacancy->description ?? '' !!}
+                    {!! $vacancy->getTranslation('description', app()->getLocale()) ?? '' !!}
                 </div>
 
                 <div class="mt-12 pt-8 border-t border-gray-100">
@@ -112,12 +112,12 @@
                                 <label for="resume"
                                     class="block text-sm font-medium text-gray-700 mb-1">{{ __('vacancies.form.resume') }}</label>
                                 <input type="file" name="resume" id="resume" required accept=".pdf,.doc,.docx" class="w-full block w-full text-sm text-gray-500
-                                          file:mr-4 file:py-2 file:px-4
-                                          file:rounded-full file:border-0
-                                          file:text-sm file:font-semibold
-                                          file:bg-red-50 file:text-red-700
-                                          hover:file:bg-red-100
-                                        ">
+                                              file:mr-4 file:py-2 file:px-4
+                                              file:rounded-full file:border-0
+                                              file:text-sm file:font-semibold
+                                              file:bg-red-50 file:text-red-700
+                                              hover:file:bg-red-100
+                                            ">
                             </div>
 
                             <div>

@@ -13,6 +13,7 @@ class Application extends Model
         'email',
         'resume',
         'message',
+        'status',
     ];
 
     public function vacancy()
